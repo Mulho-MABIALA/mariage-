@@ -25,7 +25,7 @@ export default function Responses() {
             <th className="p-3">Invité</th><th className="p-3">Statut</th>{events.map((e) => <th key={e.id} className="p-3 text-right">{e.name}</th>)}<th className="p-3">Accompagnants · alimentation</th><th className="p-3">Message</th><th className="p-3">Mis à jour</th></tr></thead>
           <tbody className="divide-y divide-line">{list.map((i) => (
             <tr key={i.id}>
-              <td className="p-3"><b>{i.name}</b><span className="block text-xs text-mute">{i.seats} place(s)</span></td>
+              <td className="p-3"><b>{i.name}</b><span className="block text-xs text-mute">{i.seats} place(s){i.tableNumber && ` · table ${i.tableNumber}`}</span></td>
               <td className="p-3"><span className={`pill-${i.status}`}>{statusLabel[i.status]}</span></td>
               {events.map((e) => <td key={e.id} className="p-3 text-right tabular-nums">{!i.eligibleEventIds.includes(e.id) ? <span className="text-line">—</span> : i.rsvp.selections[e.id] ?? (i.status === "pending" ? "?" : 0)}</td>)}
               <td className="p-3 text-xs">{i.rsvp.companions}{i.rsvp.dietary && <span className="block text-warn">{i.rsvp.dietary}</span>}</td>

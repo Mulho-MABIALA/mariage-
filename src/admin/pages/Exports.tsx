@@ -17,9 +17,9 @@ export default function Exports() {
   const events = useStore((s) => s.data!.events);
   const live = invs.filter((i) => !i.archived);
   const sheets: Sheet[] = [
-    { name: "Invités", rows: [["Nom", "Type", "Catégorie", "E-mail", "Téléphone", "Places", "Statut", ...events.map((e) => e.name), "Accompagnants", "Alimentation", "Message", "Mis à jour"],
-      ...live.map((i) => [i.name, i.type === "family" ? "Familiale" : "Individuelle", i.category, i.email, i.phone, i.seats, statusLabel[i.status], ...events.map((e) => i.rsvp.selections[e.id] ?? 0), i.rsvp.companions, i.rsvp.dietary, i.rsvp.message, i.rsvp.updatedAt ? fmtDateTime(i.rsvp.updatedAt) : ""])] },
-    ...events.map((e) => ({ name: e.name.slice(0, 28), rows: [["Invité", "Personnes", "Accompagnants", "Alimentation"], ...live.filter((i) => i.status === "confirmed" && i.rsvp.selections[e.id]).map((i) => [i.name, i.rsvp.selections[e.id], i.rsvp.companions, i.rsvp.dietary])] })),
+    { name: "Invités", rows: [["Nom", "Type", "Catégorie", "E-mail", "Téléphone", "Table", "Places", "Statut", ...events.map((e) => e.name), "Accompagnants", "Alimentation", "Message", "Mis à jour"],
+      ...live.map((i) => [i.name, i.type === "family" ? "Familiale" : "Individuelle", i.category, i.email, i.phone, i.tableNumber, i.seats, statusLabel[i.status], ...events.map((e) => i.rsvp.selections[e.id] ?? 0), i.rsvp.companions, i.rsvp.dietary, i.rsvp.message, i.rsvp.updatedAt ? fmtDateTime(i.rsvp.updatedAt) : ""])] },
+    ...events.map((e) => ({ name: e.name.slice(0, 28), rows: [["Invité", "Table", "Personnes", "Accompagnants", "Alimentation"], ...live.filter((i) => i.status === "confirmed" && i.rsvp.selections[e.id]).map((i) => [i.name, i.tableNumber, i.rsvp.selections[e.id], i.rsvp.companions, i.rsvp.dietary])] })),
     { name: "Cadeaux", rows: [["Cadeau", "Statut", "Réservé par", "Date", "Boutique", "Ville"], ...gifts.map((g) => [g.name, g.status, g.reservedBy?.name ?? "", g.reservedAt ? fmtDateTime(g.reservedAt) : "", g.shopName, g.city])] },
     { name: "Historique RSVP", rows: [["Date", "Invité", "Origine", "Avant", "Après"], ...history.map((h) => [fmtDateTime(h.at), h.invitationName, h.origin, h.before, h.after])] },
   ];

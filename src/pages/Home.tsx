@@ -17,6 +17,7 @@ import Gallery from "@/components/site/Gallery";
 import Gifts from "@/components/site/Gifts";
 import Infos from "@/components/site/Infos";
 import Footer from "@/components/site/Footer";
+import PhotosCta from "@/components/site/PhotosCta";
 import InviteDialog from "@/components/site/InviteDialog";
 
 const SEEN = "mariage-virna:intro-seen";
@@ -61,6 +62,7 @@ export default function Home() {
         <Marquee text="Amour · Famille · Fête" dark />
         <Gifts gifts={gifts} onInvite={openInvite} />
         <Infos cfg={cfg} events={events} />
+        <PhotosCta cfg={cfg} />
       </main>
       <Footer cfg={cfg} onInvite={openInvite} />
       <InviteDialog open={invite} onClose={() => setInvite(false)} />

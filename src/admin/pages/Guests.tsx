@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, Ban, Copy, Mail, MessageCircle, Pencil, RefreshCw, Search, Trash2, UserCheck } from "lucide-react";
+import { Archive, ArchiveRestore, Ban, LayoutGrid, Copy, Mail, MessageCircle, Pencil, RefreshCw, Search, Trash2, UserCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { fmtDateTime, inviteLink, mailLink, waLink } from "@/lib/format";
@@ -33,12 +33,15 @@ export default function Guests() {
   const [detail, setDetail] = useState<string | null>(null);
   const [rsvpFor, setRsvpFor] = useState<Invitation | null>(null);
   const [custom, setCustom] = useState("");
+  const [table, setTable] = useState("");
+  const [plan, setPlan] = useState(false);
   const write = canWrite(session);
 
   const list = useMemo(() => invs.filter((i) =>
     (showArch ? i.archived : !i.archived) && (!q || `${i.name} ${i.email} ${i.phone}`.toLowerCase().includes(q.toLowerCase())) &&
-    (!cat || i.category === cat) && (!type || i.type === type) && (!st || i.status === st)), [invs, q, cat, type, st, showArch]);
+    (!cat || i.category === cat) && (!table || (table === "—" ? !i.tableNumber : i.tableNumber === table)) && (!type || i.type === type) && (!st || i.status === st)), [invs, q, cat, table, type, st, showArch]);
   const cur = invs.find((i) => i.id === detail) ?? null;
+  const tables = useMemo(() => [...new Set(invs.filter((i) => !i.archived && i.tableNumber).map((i) => i.tableNumber))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true })), [invs]);
 
   const copyLink = async (i: Invitation) => { if (await copyText(inviteLink(cfg.siteUrl, i.token))) { toast("Lien copié"); api.logSend(i.id, "copie", "Lien copié"); } };
   const save = async (d: InvDraft) => {
@@ -50,6 +53,7 @@ export default function Guests() {
   return (
     <div>
       <PageHead title="Invités & invitations" sub={`${invs.filter((i) => !i.archived).length} invitations · ${invs.filter((i) => !i.archived).reduce((a, i) => a + i.seats, 0)} places`}>
+        <button className="btn-ghost btn-sm" onClick={() => setPlan(true)}><LayoutGrid size={14} />Plan de table</button>
         {write && <button className="btn-gold btn-sm" onClick={() => setForm({ draft: emptyDraft(events.map((e) => e.id)) })}>+ Nouvelle invitation</button>}
       </PageHead>
 
@@ -58,18 +62,20 @@ export default function Guests() {
         <select className="input min-h-11 w-auto" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Catégorie"><option value="">Toutes catégories</option>{["famille", "amis", "collègues", "autre"].map((c) => <option key={c}>{c}</option>)}</select>
         <select className="input min-h-11 w-auto" value={type} onChange={(e) => setType(e.target.value)} aria-label="Type"><option value="">Tous types</option><option value="individual">Individuelle</option><option value="family">Familiale</option></select>
         <select className="input min-h-11 w-auto" value={st} onChange={(e) => setSt(e.target.value)} aria-label="Statut"><option value="">Tous statuts</option><option value="pending">En attente</option><option value="confirmed">Confirmé</option><option value="declined">Refusé</option></select>
+        <select className="input min-h-11 w-auto" value={table} onChange={(e) => setTable(e.target.value)} aria-label="Table"><option value="">Toutes les tables</option><option value="—">Sans table</option>{tables.map((t) => <option key={t} value={t}>Table {t}</option>)}</select>
         <label className="flex items-center gap-2 px-2 text-sm"><input type="checkbox" checked={showArch} onChange={(e) => setShowArch(e.target.checked)} className="size-4 accent-gold" />Archivées</label>
       </div>
 
       <div className="card overflow-hidden">
         <table className="w-full text-sm">
           <thead className="hidden bg-ivory text-left text-xs uppercase tracking-wider text-mute md:table-header-group">
-            <tr><th className="p-3">Invité</th><th className="p-3">Type</th><th className="p-3 text-right">Places</th><th className="p-3">Événements</th><th className="p-3">Statut</th><th className="p-3">Envoi</th><th className="p-3" /></tr>
+            <tr><th className="p-3">Invité</th><th className="p-3">Table</th><th className="p-3">Type</th><th className="p-3 text-right">Places</th><th className="p-3">Événements</th><th className="p-3">Statut</th><th className="p-3">Envoi</th><th className="p-3" /></tr>
           </thead>
           <tbody className="divide-y divide-line">
             {list.map((i) => (
               <tr key={i.id} className="grid cursor-pointer grid-cols-[1fr_auto] gap-1 p-3 hover:bg-ivory/60 md:table-row md:p-0" onClick={() => setDetail(i.id)}>
                 <td className="md:p-3"><b>{i.name}</b>{i.revoked && <span className="pill-declined ml-2">lien révoqué</span>}<span className="block text-xs text-mute">{i.category}{i.email && ` · ${i.email}`}{i.phone && ` · ${i.phone}`}</span>{i.notes && <span className="block text-xs text-gold">{i.notes}</span>}</td>
+                <td className="col-span-2 md:table-cell md:p-3">{i.tableNumber ? <span className="pill bg-ivory text-ink">Table {i.tableNumber}</span> : <span className="text-xs text-mute">—</span>}</td>
                 <td className="hidden md:table-cell md:p-3">{i.type === "family" ? "Familiale" : "Individuelle"}</td>
                 <td className="hidden text-right tabular-nums md:table-cell md:p-3">{i.seats}</td>
                 <td className="col-span-2 text-xs text-mute md:table-cell md:p-3 md:text-sm md:text-ink">{i.eligibleEventIds.map((id) => events.find((e) => e.id === id)?.name).filter(Boolean).join(", ")}</td>
@@ -78,7 +84,7 @@ export default function Guests() {
                 <td className="hidden md:table-cell md:p-3" onClick={(e) => e.stopPropagation()}><button className="btn-ghost btn-sm" onClick={() => copyLink(i)}><Copy size={14} />Lien</button></td>
               </tr>
             ))}
-            {!list.length && <tr><td className="p-6 text-center text-mute" colSpan={7}>Aucun invité ne correspond.</td></tr>}
+            {!list.length && <tr><td className="p-6 text-center text-mute" colSpan={8}>Aucun invité ne correspond.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -97,6 +103,7 @@ export default function Guests() {
                 <div className="rounded-2xl bg-ivory p-4 text-sm">
                   <h3 className="mb-2 font-semibold">Coordonnées</h3>
                   <p>{cur.email || "Pas d'e-mail"}<br />{cur.phone || "Pas de téléphone"}</p>
+                  <p className="mt-2"><b>Table :</b> {cur.tableNumber || "non attribuée"}</p>
                   {cur.notes && <p className="mt-2 text-gold">Note : {cur.notes}</p>}
                   <h3 className="mb-1 mt-4 font-semibold">Réponse</h3>
                   <p>{summarize(cur.status, cur.rsvp.selections, events)}</p>
@@ -143,6 +150,24 @@ export default function Guests() {
             </div>
           );
         })()}
+      </Modal>
+
+      <Modal open={plan} onClose={() => setPlan(false)} wide label="Plan de table">
+        <h2 className="font-serif text-3xl font-semibold italic">Plan de table</h2>
+        <p className="mt-1 text-sm text-mute">Personnes comptées : confirmées au repas (ou à l'événement le plus nombreux) · places invitées entre parenthèses.</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {[...tables, ""].map((t) => {
+            const list = invs.filter((i) => !i.archived && (i.tableNumber || "") === t);
+            if (!list.length) return null;
+            const people = list.filter((i) => i.status === "confirmed").reduce((a, i) => a + Math.max(0, ...Object.values(i.rsvp.selections)), 0);
+            return (
+              <div key={t || "none"} className={`rounded-2xl border p-4 ${t ? "border-line bg-white" : "border-dashed border-line bg-ivory"}`}>
+                <div className="flex items-baseline justify-between"><b className="font-serif text-2xl italic">{t ? `Table ${t}` : "Sans table"}</b><span className="text-sm"><b>{people}</b> pers. <span className="text-mute">({list.reduce((a, i) => a + i.seats, 0)})</span></span></div>
+                <ul className="mt-2 space-y-1 text-sm">{list.map((i) => <li key={i.id} className="flex justify-between gap-2"><button className="text-left hover:underline" onClick={() => { setPlan(false); setDetail(i.id); }}>{i.name}</button><span className={`pill-${i.status}`}>{statusLabel[i.status]}</span></li>)}</ul>
+              </div>
+            );
+          })}
+        </div>
       </Modal>
 
       <Modal open={!!rsvpFor} onClose={() => setRsvpFor(null)} label="Modification exceptionnelle">

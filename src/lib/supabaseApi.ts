@@ -31,7 +31,7 @@ const giftToRow = (g: Gift) => ({
 });
 const invFromRow = (r: Row): Invitation => ({
   id: r.id, token: r.invitation_secrets?.token ?? "", name: r.name, email: r.email, phone: r.phone, type: r.type,
-  seats: r.seats, eligibleEventIds: r.eligible_event_ids ?? [], category: r.category, notes: r.notes, status: r.status,
+  seats: r.seats, eligibleEventIds: r.eligible_event_ids ?? [], category: r.category, notes: r.notes, tableNumber: r.table_number ?? "", status: r.status,
   revoked: r.revoked, archived: r.archived, createdAt: r.created_at, rsvp: r.rsvp, sends: r.sends ?? [],
 });
 
@@ -95,7 +95,7 @@ export function createSupabaseApi(url: string, key: string): Api {
       }
       ok(await sb.from("invitations").update({
         name: inv.name, email: inv.email, phone: inv.phone, type: inv.type, seats: inv.seats,
-        eligible_event_ids: inv.eligibleEventIds, category: inv.category, notes: inv.notes,
+        eligible_event_ids: inv.eligibleEventIds, category: inv.category, notes: inv.notes, table_number: (inv.tableNumber ?? "").trim(),
       }).eq("id", inv.id));
       return invFromRow(ok(await sb.from("invitations").select("*, invitation_secrets(token)").eq("id", inv.id).single()));
     },
@@ -143,7 +143,28 @@ export function createSupabaseApi(url: string, key: string): Api {
       if (gone.length) ok(await sb.from("photos").delete().in("id", gone));
       ok(await sb.from("photos").upsert(p.map((x, i) => ({ id: x.id, src: x.src, alt: x.alt, sort: i + 1 }))));
     },
-    async uploadImage(file) {
+    async getSharedAlbum(token) {
+      const r = ok(await sb.rpc("get_shared_album", { p_token: token ?? "" })) as { status: "ok" | "closed" | "guests-only"; photos: Row[] };
+      return { status: r.status, photos: (r.photos ?? []).map((x) => ({ id: x.id, src: x.src, alt: x.alt, order: x.sort })) };
+    },
+    async listSharedPhotos() {
+      return ok(await sb.from("shared_photos").select("*").order("sort")).map((r: Row) => ({ id: r.id, src: r.src, alt: r.alt, order: r.sort }));
+    },
+    async saveSharedPhotos(p) {
+      const existing = ok(await sb.from("shared_photos").select("id")) as Row[];
+      const keep = new Set(p.map((x) => x.id));
+      const gone = existing.filter((r) => !keep.has(r.id)).map((r) => r.id);
+      if (gone.length) ok(await sb.from("shared_photos").delete().in("id", gone));
+      if (p.length) ok(await sb.from("shared_photos").upsert(p.map((x, i) => ({ id: x.id, src: x.src, alt: x.alt, sort: i + 1 }))));
+    },
+    async uploadImage(file, opts) {
+      // full : on garde l'original (photos à télécharger en haute définition)
+      if (opts?.full) {
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const path = `album/${uid()}.${ext}`;
+        ok(await sb.storage.from("media").upload(path, file, { contentType: file.type || "image/jpeg" }));
+        return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+      }
       const blob = await compressImage(file);
       const path = `${new Date().getFullYear()}/${uid()}.jpg`;
       ok(await sb.storage.from("media").upload(path, blob, { contentType: "image/jpeg" }));

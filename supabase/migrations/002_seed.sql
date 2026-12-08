@@ -2,7 +2,7 @@
 -- Les images pointent vers /images/... servies par le site (dossier public/images).
 
 insert into site_config (id, data) values (1, '{
-  "brideName":"Virna","groomName":"Arnaud","weddingDate":"2027-07-17T15:00","timezone":"Africa/Dakar",
+  "brideName":"Virna","groomName":"Harlow","weddingDate":"2027-07-17T15:00","timezone":"Africa/Dakar",
   "tzLabel":"heure de Dakar (GMT)","rsvpDeadline":"2027-06-15T23:59","city":"Dakar",
   "welcome":"Nous avons la joie de vous inviter à célébrer notre union. Votre présence rendra ce jour inoubliable.",
   "storyIntro":"Tout a commencé par un regard, puis une conversation qui ne s''est jamais vraiment arrêtée.",
@@ -37,7 +37,7 @@ insert into gifts (id, name, description, image, shop_name, shop_address, city, 
 on conflict (id) do nothing;
 
 insert into photos (id, src, alt, sort)
-select 'p' || n, '/images/g' || lpad(n::text, 2, '0') || '.jpg', 'Photo des mariés ' || n, n from generate_series(1, 5) n
+select 'p' || n, '/images/g' || lpad(n::text, 2, '0') || '.jpg', 'Photo des mariés ' || n, n from generate_series(1, 6) n
 on conflict (id) do nothing;
 
 -- PREMIER ADMINISTRATEUR : créez d'abord le compte dans Supabase → Authentication → Users,

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { CalendarDays, ClipboardList, Download, Eye, Gift, Image, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Users, X } from "lucide-react";
+import { Camera, CalendarDays, ClipboardList, Download, Eye, Gift, Image, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Users, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router";
 import { api } from "@/lib/api";
@@ -15,10 +15,11 @@ import Content from "./pages/Content";
 import Communications from "./pages/Communications";
 import Exports from "./pages/Exports";
 import SettingsPage from "./pages/SettingsPage";
+import SharedPhotosAdmin from "./pages/SharedPhotosAdmin";
 
 const NAV = [
   ["", "Vue d'ensemble", LayoutDashboard], ["invites", "Invités & invitations", Users], ["reponses", "Réponses RSVP", ClipboardList],
-  ["evenements", "Événements", CalendarDays], ["cadeaux", "Cadeaux", Gift], ["contenu", "Contenu & galerie", Image],
+  ["evenements", "Événements", CalendarDays], ["cadeaux", "Cadeaux", Gift], ["contenu", "Contenu & galerie", Image], ["photos", "Photos à télécharger", Camera],
   ["communications", "Communications", MessageCircle], ["exports", "Exports & historique", Download], ["parametres", "Paramètres", Settings],
 ] as const;
 
@@ -108,6 +109,7 @@ export default function AdminApp() {
                 <Route path="evenements" element={<EventsAdmin />} />
                 <Route path="cadeaux" element={<GiftsAdmin />} />
                 <Route path="contenu" element={<Content />} />
+                <Route path="photos" element={<SharedPhotosAdmin />} />
                 <Route path="communications" element={<Communications />} />
                 <Route path="exports" element={<Exports />} />
                 <Route path="parametres" element={<SettingsPage />} />

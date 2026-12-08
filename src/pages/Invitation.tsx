@@ -97,6 +97,12 @@ export default function InvitationPage() {
                   )}
                 </AnimatePresence>
 
+                {guest.tableNumber && guest.status !== "declined" && (
+                  <motion.div className="mb-10 flex items-center gap-5 rounded-3xl border border-gold/40 bg-paper p-6" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                    <span className="grid size-20 shrink-0 place-items-center rounded-full bg-night font-serif text-3xl font-semibold italic text-gold2">{guest.tableNumber.length <= 3 ? guest.tableNumber : "★"}</span>
+                    <div><p className="script text-3xl text-gold">Votre table</p><p className="font-serif text-2xl font-semibold italic">Table {guest.tableNumber}</p><p className="text-sm text-mute">Présentez-vous à cette table au moment du repas.</p></div>
+                  </motion.div>
+                )}
                 <h2 className="cine text-[clamp(36px,6vw,64px)]">Vos événements</h2>
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
                   {guest.events.map((e, i) => {
@@ -123,6 +129,13 @@ export default function InvitationPage() {
                   <p className="script text-4xl text-gold">RSVP</p>
                   <RsvpWizard key={guest.rsvp.updatedAt ?? "new"} guest={guest} cfg={cfg} onSubmit={submit} />
                 </section>
+
+                {cfg.photosOpen && (
+                  <Link to="/photos" className="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-night p-6 text-ivory transition hover:-translate-y-1">
+                    <span><span className="script block text-3xl text-gold2">Souvenirs</span><span className="font-serif text-2xl font-semibold italic">Voir et télécharger les photos du mariage</span></span>
+                    <span className="btn-light btn-sm">Ouvrir l'album →</span>
+                  </Link>
+                )}
 
                 <section className="mt-14">
                   <div className="flex flex-wrap items-end justify-between gap-4">

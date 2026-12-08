@@ -43,7 +43,7 @@ npm run typecheck # vérification TypeScript
 ### Brancher Supabase
 
 1. Créez un projet sur https://supabase.com
-2. **SQL Editor** → exécutez `supabase/migrations/001_schema.sql` puis (facultatif) `002_seed.sql`
+2. **SQL Editor** → exécutez dans l'ordre `001_schema.sql`, (facultatif) `002_seed.sql`, puis `003_tables_et_photos.sql` (dossier `supabase/migrations/`)
 3. **Authentication → Users** → créez le compte de chaque marié
 4. Dans le SQL Editor, donnez-leur l'accès :
    ```sql
@@ -88,7 +88,7 @@ Les règles ont été testées sur PostgreSQL 16 (jeton invalide, événement no
 | `univers.jpg` | Photo qui rétrécit en carte |
 | `couple.jpg` | Portrait « Notre histoire » |
 | `lieu.jpg` | Infos pratiques |
-| `g01.jpg` … `g05.jpg` | Galerie (ajoutez g06, g07… + une ligne dans `seed.ts`, ou via le Dashboard) |
+| `g01.jpg` … `g06.jpg` | Galerie (ajoutez g07, g08… + une ligne dans `seed.ts`, ou via le Dashboard) |
 | `histoire-1.jpg` … `histoire-4.jpg` | Moments de l'histoire |
 | `evt-dot.jpg`, `evt-mariage.jpg`, `evt-repas.jpg` | Cartes du programme |
 | `dress-1.jpg` … `dress-3.jpg` | Inspirations dress code |
@@ -102,7 +102,12 @@ Les textes d'exemple (prénom du marié, dates, lieux, téléphones) sont dans `
 
 ---
 
-## 4. Animations
+## 4. Numéros de table et photos à télécharger
+
+- **Table** : Dashboard → Invités → créer/modifier une invitation → « Numéro de table » (ex. `12` ou `Table d'honneur`). L'invité voit sa table sur son invitation (sauf s'il a décliné). Bouton **Plan de table** : invités regroupés par table avec le nombre de personnes confirmées. La table figure aussi dans les exports.
+- **Photos du mariage** : Dashboard → **Photos à télécharger** → ajoutez les photos (qualité originale en production), « Publier l'album », puis cochez « Espace photos ouvert ». Les invités ont une page `/photos` : téléchargement photo par photo ou **tout l'album en .zip**. Option « Réservé aux invités » (lien d'invitation requis, vérifié côté serveur).
+
+## 5. Animations
 
 | Effet | Fichier |
 |---|---|
@@ -126,7 +131,7 @@ Couleurs et polices : `src/index.css` (bloc `@theme`).
 
 ---
 
-## 5. Mise en ligne
+## 6. Mise en ligne
 
 **Vercel** : importez le dépôt, ajoutez les variables `VITE_SUPABASE_*`, déployez (`vercel.json` gère les liens `/invitation/...`).
 **Netlify** : build `npm run build`, dossier `dist` (`public/_redirects` gère les liens).
@@ -136,7 +141,7 @@ Pensez à renseigner l'adresse finale dans Dashboard → Paramètres → « Adre
 
 ---
 
-## 6. Structure
+## 7. Structure
 
 ```
 src/
@@ -156,7 +161,7 @@ supabase/migrations/ schéma, sécurité, fonctions, données d'exemple
 
 ---
 
-## 7. Points restant à arbitrer (cahier des charges §18)
+## 8. Points restant à arbitrer (cahier des charges §18)
 
 Prénom du marié, dates réelles, date limite RSVP, fuseau, comptes administrateurs, règles d'annulation de cadeau, publication immédiate ou non, durée de conservation, domaine.
 

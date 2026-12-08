@@ -32,6 +32,10 @@ export interface SiteConfig {
   askCompanionNames: boolean;
   /** Message affiché après la date du mariage */
   afterMessage: string;
+  /** Espace « Photos du mariage » ouvert aux visiteurs */
+  photosOpen: boolean;
+  /** Téléchargement réservé aux invités (lien d'invitation requis) */
+  photosGuestsOnly: boolean;
 }
 
 export interface Moment { id: ID; year: string; title: string; text: string; image: string; order: number }
@@ -79,6 +83,10 @@ export interface AdminGift extends Gift {
 
 export interface Photo { id: ID; src: string; alt: string; order: number }
 
+/** Photo partagée en téléchargement (album du jour J, souvent en pleine résolution) */
+export type SharedPhoto = Photo;
+export interface SharedAlbum { status: "ok" | "closed" | "guests-only"; photos: SharedPhoto[] }
+
 export type InvitationType = "individual" | "family";
 export type RsvpStatus = "pending" | "confirmed" | "declined";
 export type Category = "famille" | "amis" | "collègues" | "autre";
@@ -107,6 +115,8 @@ export interface Invitation {
   eligibleEventIds: ID[];
   category: Category;
   notes: string;
+  /** Numéro ou nom de table (ex. "12", "Table d'honneur"). Vide = non attribuée */
+  tableNumber: string;
   status: RsvpStatus;
   revoked: boolean;
   archived: boolean;
@@ -135,6 +145,7 @@ export interface GuestView {
   status: RsvpStatus;
   events: EventItem[];
   rsvp: Rsvp;
+  tableNumber: string;
   deadline: string;
   locked: boolean;
   myGiftIds: ID[];
@@ -192,7 +203,11 @@ export interface Api {
   saveMoment(m: Moment): Promise<void>;
   deleteMoment(id: ID): Promise<void>;
   savePhotos(p: Photo[]): Promise<void>;
-  uploadImage(file: File): Promise<string>;
+  uploadImage(file: File, opts?: { full?: boolean }): Promise<string>;
+  /** Album à télécharger : vérifie l'ouverture et, si besoin, le jeton de l'invité */
+  getSharedAlbum(token: string | null): Promise<SharedAlbum>;
+  listSharedPhotos(): Promise<SharedPhoto[]>;
+  saveSharedPhotos(p: SharedPhoto[]): Promise<void>;
   resetDemo?(): Promise<void>;
 }
 

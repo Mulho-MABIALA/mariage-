@@ -2,10 +2,10 @@
  * MODE DÉMO — reproduit le comportement du serveur dans le navigateur (localStorage).
  * Les mêmes règles sont appliquées côté base dans supabase/migrations (fonctions SQL).
  */
-import { seedConfig, seedEvents, seedGifts, seedInvitations, seedMoments, seedPhotos } from "@/data/seed";
+import { seedConfig, seedEvents, seedGifts, seedInvitations, seedMoments, seedPhotos, seedShared } from "@/data/seed";
 import { compressImage, newToken, uid } from "./format";
 import { summarize, toGuestView, validateRsvp, isPast } from "./rules";
-import type { AdminGift, AdminSession, Api, AuditEntry, HistoryEntry, Invitation, RsvpPayload, SiteConfig, Moment, EventItem, Photo } from "./types";
+import type { AdminGift, AdminSession, Api, AuditEntry, HistoryEntry, Invitation, RsvpPayload, SiteConfig, Moment, EventItem, Photo, SharedPhoto } from "./types";
 import { ApiError } from "./types";
 
 interface DB {
@@ -15,17 +15,18 @@ interface DB {
   events: EventItem[];
   gifts: AdminGift[];
   photos: Photo[];
+  shared: SharedPhoto[];
   invitations: Invitation[];
   history: HistoryEntry[];
   audit: AuditEntry[];
 }
 const KEY = "mariage-virna:db";
-const DB_VERSION = 2; // à incrémenter quand le contenu d'exemple change
+const DB_VERSION = 5; // à incrémenter quand le contenu d'exemple change
 const SESSION = "mariage-virna:admin";
 export const DEMO_ADMIN = { email: "virna@exemple.com", password: "virna2027" };
 
 const fresh = (): DB => structuredClone({
-  v: DB_VERSION, config: seedConfig, moments: seedMoments, events: seedEvents, gifts: seedGifts, photos: seedPhotos,
+  v: DB_VERSION, config: seedConfig, moments: seedMoments, events: seedEvents, gifts: seedGifts, photos: seedPhotos, shared: seedShared,
   invitations: seedInvitations, history: [
     { id: "h1", invitationId: "inv-ndiaye", invitationName: "Famille Ndiaye", at: "2026-11-20T10:12:00Z", origin: "invité", before: "En attente", after: "Confirmé : La Dot ×4, Mariage officiel ×3, Le Repas ×4" },
     { id: "h2", invitationId: "inv-jp", invitationName: "Jean-Paul Mabiala", at: "2026-11-25T18:40:00Z", origin: "invité", before: "En attente", after: "Refusé" },
@@ -163,7 +164,7 @@ export const localApi: Api = {
     const inv: Invitation = {
       id: uid("inv-"), token: newToken(), name: data.name ?? "", email: data.email ?? "", phone: data.phone ?? "",
       type: data.type ?? "individual", seats: Math.max(1, data.seats ?? 1), eligibleEventIds: data.eligibleEventIds ?? [],
-      category: data.category ?? "autre", notes: data.notes ?? "", status: "pending", revoked: false, archived: false,
+      category: data.category ?? "autre", notes: data.notes ?? "", tableNumber: (data.tableNumber ?? "").trim(), status: "pending", revoked: false, archived: false,
       createdAt: now(), rsvp: { selections: {}, companions: "", dietary: "", message: "", updatedAt: null, firstConfirmedAt: null }, sends: [],
     };
     db.invitations.unshift(inv);
@@ -243,7 +244,22 @@ export const localApi: Api = {
   async saveMoment(m) { requireAdmin(); const i = db.moments.findIndex((x) => x.id === m.id); if (i >= 0) db.moments[i] = m; else db.moments.push(m); commit(); },
   async deleteMoment(id) { requireAdmin(); db.moments = db.moments.filter((m) => m.id !== id); commit(); },
   async savePhotos(p) { requireAdmin(); db.photos = p.map((x, i) => ({ ...x, order: i + 1 })); audit("Galerie modifiée", `${p.length} photos`); commit(); },
+  async getSharedAlbum(token) {
+    await wait();
+    if (!db.config.photosOpen) return { status: "closed", photos: [] };
+    if (db.config.photosGuestsOnly && !db.invitations.some((i) => i.token === token && !i.revoked && !i.archived)) return { status: "guests-only", photos: [] };
+    return { status: "ok", photos: clone([...db.shared].sort((a, b) => a.order - b.order)) };
+  },
+  async listSharedPhotos() { requireAdmin(false); return clone([...db.shared].sort((a, b) => a.order - b.order)); },
+  async saveSharedPhotos(p) {
+    requireAdmin();
+    db.shared = p.map((x, i) => ({ ...x, order: i + 1 }));
+    audit("Album à télécharger modifié", `${p.length} photos`);
+    commit();
+    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { throw new ApiError("Mémoire du navigateur pleine (mode démo) : en production, les photos vont dans Supabase Storage sans limite."); }
+  },
   async uploadImage(file) {
+    // mode démo : stockage navigateur limité → image réduite
     const blob = await compressImage(file, 1400, 0.78);
     return new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(blob); });
   },

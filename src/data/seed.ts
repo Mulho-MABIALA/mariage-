@@ -10,7 +10,7 @@ const img = (n: string) => `${import.meta.env.BASE_URL}images/${n}`;
 
 export const seedConfig: SiteConfig = {
   brideName: "Virna",
-  groomName: "Arnaud", // ⚠ exemple
+  groomName: "Harlow",
   weddingDate: "2027-07-17T15:00",
   timezone: "Africa/Dakar",
   tzLabel: "heure de Dakar (GMT)",
@@ -44,6 +44,8 @@ export const seedConfig: SiteConfig = {
   guestCanCancelGift: true,
   askCompanionNames: true,
   afterMessage: "Merci d'avoir partagé ce jour avec nous. Retrouvez nos souvenirs dans la galerie.",
+  photosOpen: true, // démo : ouvert pour voir la fonctionnalité — en vrai, ouvrir après le mariage
+  photosGuestsOnly: true,
 };
 
 export const seedMoments: Moment[] = [
@@ -79,6 +81,7 @@ const ALTS = [
   "Les mariés assis main dans la main",
   "La mariée en tenue traditionnelle bleue",
   "Les mariés dans les bras l'un de l'autre",
+  "La mariée, élégante en robe bleue",
 ];
 export const seedPhotos: Photo[] = ALTS.map((alt, i) => ({
   id: `p${i + 1}`,
@@ -89,9 +92,12 @@ export const seedPhotos: Photo[] = ALTS.map((alt, i) => ({
 
 const emptyRsvp = { selections: {}, companions: "", dietary: "", message: "", updatedAt: null, firstConfirmedAt: null };
 export const seedInvitations: Invitation[] = [
-  { id: "inv-aminata", token: "aminata", name: "Aminata Diallo", email: "aminata@exemple.com", phone: "+221770000001", type: "individual", seats: 1, eligibleEventIds: ["mariage", "repas"], category: "amis", notes: "", status: "pending", revoked: false, archived: false, createdAt: "2026-11-01T10:00:00Z", rsvp: { ...emptyRsvp }, sends: [] },
-  { id: "inv-ndiaye", token: "fam-ndiaye", name: "Famille Ndiaye", email: "ndiaye@exemple.com", phone: "+221770000002", type: "family", seats: 4, eligibleEventIds: ["dot", "mariage", "repas"], category: "famille", notes: "Oncle de la mariée", status: "confirmed", revoked: false, archived: false, createdAt: "2026-11-01T10:05:00Z", rsvp: { selections: { dot: 4, mariage: 3, repas: 4 }, companions: "Awa, Moussa, Fatou", dietary: "1 végétarien", message: "Avec joie !", updatedAt: "2026-11-20T10:12:00Z", firstConfirmedAt: "2026-11-20T10:12:00Z" }, sends: [{ channel: "whatsapp", at: "2026-11-02T09:00:00Z", note: "Lien ouvert dans WhatsApp" }] },
-  { id: "inv-jp", token: "jean-paul", name: "Jean-Paul Mabiala", email: "", phone: "+242060000003", type: "individual", seats: 2, eligibleEventIds: ["repas"], category: "collègues", notes: "", status: "declined", revoked: false, archived: false, createdAt: "2026-11-02T08:00:00Z", rsvp: { ...emptyRsvp, message: "Désolé, je serai en voyage.", updatedAt: "2026-11-25T18:40:00Z" }, sends: [] },
-  { id: "inv-sarr", token: "famille-sarr", name: "Famille Sarr", email: "sarr@exemple.com", phone: "+221770000004", type: "family", seats: 5, eligibleEventIds: ["mariage", "repas"], category: "famille", notes: "", status: "confirmed", revoked: false, archived: false, createdAt: "2026-11-03T08:00:00Z", rsvp: { selections: { mariage: 5, repas: 4 }, companions: "Khady, Ousmane, Bineta, Modou", dietary: "", message: "Félicitations !", updatedAt: "2026-11-28T14:00:00Z", firstConfirmedAt: "2026-11-28T14:00:00Z" }, sends: [{ channel: "email", at: "2026-11-03T09:00:00Z", note: "Brouillon ouvert" }] },
-  { id: "inv-koffi", token: "koffi", name: "Koffi Mensah", email: "koffi@exemple.com", phone: "", type: "individual", seats: 2, eligibleEventIds: ["repas"], category: "amis", notes: "+1 autorisé", status: "pending", revoked: false, archived: false, createdAt: "2026-11-05T08:00:00Z", rsvp: { ...emptyRsvp }, sends: [] },
+  { id: "inv-aminata", tableNumber: "7", token: "aminata", name: "Aminata Diallo", email: "aminata@exemple.com", phone: "+221770000001", type: "individual", seats: 1, eligibleEventIds: ["mariage", "repas"], category: "amis", notes: "", status: "pending", revoked: false, archived: false, createdAt: "2026-11-01T10:00:00Z", rsvp: { ...emptyRsvp }, sends: [] },
+  { id: "inv-ndiaye", tableNumber: "1", token: "fam-ndiaye", name: "Famille Ndiaye", email: "ndiaye@exemple.com", phone: "+221770000002", type: "family", seats: 4, eligibleEventIds: ["dot", "mariage", "repas"], category: "famille", notes: "Oncle de la mariée", status: "confirmed", revoked: false, archived: false, createdAt: "2026-11-01T10:05:00Z", rsvp: { selections: { dot: 4, mariage: 3, repas: 4 }, companions: "Awa, Moussa, Fatou", dietary: "1 végétarien", message: "Avec joie !", updatedAt: "2026-11-20T10:12:00Z", firstConfirmedAt: "2026-11-20T10:12:00Z" }, sends: [{ channel: "whatsapp", at: "2026-11-02T09:00:00Z", note: "Lien ouvert dans WhatsApp" }] },
+  { id: "inv-jp", tableNumber: "", token: "jean-paul", name: "Jean-Paul Mabiala", email: "", phone: "+242060000003", type: "individual", seats: 2, eligibleEventIds: ["repas"], category: "collègues", notes: "", status: "declined", revoked: false, archived: false, createdAt: "2026-11-02T08:00:00Z", rsvp: { ...emptyRsvp, message: "Désolé, je serai en voyage.", updatedAt: "2026-11-25T18:40:00Z" }, sends: [] },
+  { id: "inv-sarr", tableNumber: "1", token: "famille-sarr", name: "Famille Sarr", email: "sarr@exemple.com", phone: "+221770000004", type: "family", seats: 5, eligibleEventIds: ["mariage", "repas"], category: "famille", notes: "", status: "confirmed", revoked: false, archived: false, createdAt: "2026-11-03T08:00:00Z", rsvp: { selections: { mariage: 5, repas: 4 }, companions: "Khady, Ousmane, Bineta, Modou", dietary: "", message: "Félicitations !", updatedAt: "2026-11-28T14:00:00Z", firstConfirmedAt: "2026-11-28T14:00:00Z" }, sends: [{ channel: "email", at: "2026-11-03T09:00:00Z", note: "Brouillon ouvert" }] },
+  { id: "inv-koffi", tableNumber: "7", token: "koffi", name: "Koffi Mensah", email: "koffi@exemple.com", phone: "", type: "individual", seats: 2, eligibleEventIds: ["repas"], category: "amis", notes: "+1 autorisé", status: "pending", revoked: false, archived: false, createdAt: "2026-11-05T08:00:00Z", rsvp: { ...emptyRsvp }, sends: [] },
 ];
+
+/** Album « Photos du mariage » à télécharger (démo : les photos de la galerie) */
+export const seedShared = seedPhotos.map((p) => ({ ...p, id: "s" + p.id }));

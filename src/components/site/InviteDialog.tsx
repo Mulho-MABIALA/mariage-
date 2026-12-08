@@ -5,7 +5,7 @@ import { api } from "@/lib/api";
 import { useStore } from "@/lib/store";
 
 /** Saisie manuelle du code (si l'invité n'a pas cliqué sur son lien). */
-export default function InviteDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function InviteDialog({ open, onClose, stay }: { open: boolean; onClose: () => void; /** rester sur la page après ouverture (ex. page photos) */ stay?: boolean }) {
   const [code, setCode] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -20,7 +20,7 @@ export default function InviteDialog({ open, onClose }: { open: boolean; onClose
     const g = await useStore.getState().openInvitation(token).catch(() => null);
     setBusy(false);
     if (!g) return setErr("Ce code n'est pas valide ou a été révoqué. Vérifiez le lien reçu.");
-    onClose(); nav(`/invitation/${token}`);
+    onClose(); if (!stay) nav(`/invitation/${token}`);
   };
   return (
     <Modal open={open} onClose={onClose} label="Ouvrir mon invitation">

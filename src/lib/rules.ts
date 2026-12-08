@@ -46,6 +46,6 @@ export function toGuestView(inv: Invitation, events: EventItem[], deadline: stri
   return {
     id: inv.id, name: inv.name, type: inv.type, seats: inv.seats, status: inv.status,
     events: events.filter((e) => inv.eligibleEventIds.includes(e.id)).sort((a, b) => a.order - b.order),
-    rsvp: inv.rsvp, deadline, locked: isPast(deadline, tz), myGiftIds,
+    rsvp: inv.rsvp, tableNumber: inv.tableNumber ?? "", deadline, locked: isPast(deadline, tz), myGiftIds,
   };
 }

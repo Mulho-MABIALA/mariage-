@@ -30,6 +30,7 @@ export default function Navbar({ onInvite }: { onInvite: () => void }) {
           {LINKS.map(([id, l]) => (
             <li key={id}><button onClick={() => go(id)} className="group relative opacity-85 hover:opacity-100">{l}<span className="absolute -bottom-1 left-0 h-px w-0 bg-gold2 transition-all duration-500 group-hover:w-full" /></button></li>
           ))}
+          {cfg?.photosOpen && <li><Link to="/photos" className="text-gold2 hover:text-ivory">Photos</Link></li>}
         </ul>
         <div className="flex items-center gap-2">
           {guest ? (
@@ -48,6 +49,7 @@ export default function Navbar({ onInvite }: { onInvite: () => void }) {
               <motion.button key={id} onClick={() => go(id)} className="cine py-2 text-left text-5xl"
                 initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.25 + i * 0.06 }}>{l}</motion.button>
             ))}
+            {cfg?.photosOpen && <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.62 }}><Link to="/photos" className="cine block py-2 text-5xl text-gold2">Photos</Link></motion.div>}
             <motion.button onClick={() => { setOpen(false); onInvite(); }} className="btn-light mt-8 self-start" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
               Mon invitation
             </motion.button>

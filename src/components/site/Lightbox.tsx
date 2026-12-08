@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, X } from "lucide-react";
 import { useEffect } from "react";
 import type { Photo } from "@/lib/types";
 import { stopScroll } from "@/hooks/useSmoothScroll";
 
-export default function Lightbox({ photos, index, onChange }: { photos: Photo[]; index: number | null; onChange: (i: number | null) => void }) {
+export default function Lightbox({ photos, index, onChange, onDownload }: { photos: Photo[]; index: number | null; onChange: (i: number | null) => void; onDownload?: (i: number) => void }) {
   const open = index !== null;
   const go = (d: number) => index !== null && onChange((index + d + photos.length) % photos.length);
   useEffect(() => {
@@ -28,6 +28,7 @@ export default function Lightbox({ photos, index, onChange }: { photos: Photo[];
           <button onClick={() => go(-1)} className="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 text-white" aria-label="Précédente"><ChevronLeft /></button>
           <button onClick={() => go(1)} className="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 text-white" aria-label="Suivante"><ChevronRight /></button>
           <p className="absolute bottom-5 text-sm tabular-nums text-white/60">{index + 1} / {photos.length}</p>
+          {onDownload && <button onClick={() => onDownload(index)} className="btn-light btn-sm absolute bottom-4 right-4"><Download size={14} />Télécharger</button>}
         </motion.div>
       )}
     </AnimatePresence>

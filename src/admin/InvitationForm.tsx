@@ -3,8 +3,8 @@ import { useStore } from "@/lib/store";
 import type { Category, Invitation, InvitationType } from "@/lib/types";
 import { Field } from "./ctx";
 
-export type InvDraft = Pick<Invitation, "name" | "email" | "phone" | "type" | "seats" | "eligibleEventIds" | "category" | "notes"> & { id?: string };
-export const emptyDraft = (events: string[]): InvDraft => ({ name: "", email: "", phone: "", type: "individual", seats: 1, eligibleEventIds: events, category: "famille", notes: "" });
+export type InvDraft = Pick<Invitation, "name" | "email" | "phone" | "type" | "seats" | "eligibleEventIds" | "category" | "notes" | "tableNumber"> & { id?: string };
+export const emptyDraft = (events: string[]): InvDraft => ({ name: "", email: "", phone: "", type: "individual", seats: 1, eligibleEventIds: events, category: "famille", notes: "", tableNumber: "" });
 
 export default function InvitationForm({ initial, onSave, onCancel, existing }: { initial: InvDraft; onSave: (d: InvDraft) => Promise<void>; onCancel: () => void; existing?: Invitation }) {
   const events = useStore((s) => s.data!.events);
@@ -34,6 +34,7 @@ export default function InvitationForm({ initial, onSave, onCancel, existing }: 
         <Field label="E-mail"><input className="input" type="email" value={d.email} onChange={(e) => set("email", e.target.value)} /></Field>
         <Field label="Téléphone / WhatsApp" hint="Format international, ex. +221 77…"><input className="input" inputMode="tel" value={d.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
         <Field label="Places autorisées" hint="Invité principal inclus"><input className="input" type="number" min={1} max={50} value={d.seats} onChange={(e) => set("seats", Math.max(1, +e.target.value || 1))} /></Field>
+        <Field label="Numéro de table" hint="Facultatif · ex. 12 ou « Table d'honneur ». Visible par l'invité sur son invitation."><input className="input" value={d.tableNumber} onChange={(e) => set("tableNumber", e.target.value)} placeholder="Non attribuée" maxLength={40} /></Field>
         <Field label="Catégorie"><select className="input" value={d.category} onChange={(e) => set("category", e.target.value as Category)}>{["famille", "amis", "collègues", "autre"].map((c) => <option key={c}>{c}</option>)}</select></Field>
       </div>
       <div>
