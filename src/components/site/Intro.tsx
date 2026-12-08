@@ -61,7 +61,7 @@ export default function Intro({ cfg, ready, onInvite }: { cfg: SiteConfig; ready
   const rm = typeof window !== "undefined" && reducedMotion();
   return (
     <section ref={root} id="top" className="relative h-svh overflow-hidden bg-night text-ivory" aria-label="Accueil">
-      <div className="js-bg absolute inset-0 scale-[1.3] bg-cover bg-center" style={{ backgroundImage: `url(${cfg.heroImage})`, filter: "brightness(0.62)" }} role="img" aria-label="Photo principale des mariés" />
+      <div className="js-bg absolute inset-0 scale-[1.3] bg-cover bg-[center_28%]" style={{ backgroundImage: `url(${cfg.heroImage})`, filter: "brightness(0.62)" }} role="img" aria-label="Photo principale des mariés" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_15%,rgba(0,0,0,.7)_85%)]" />
       <div className="grain absolute inset-0" />
       <Sparkles count={70} />

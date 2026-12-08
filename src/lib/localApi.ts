@@ -20,11 +20,12 @@ interface DB {
   audit: AuditEntry[];
 }
 const KEY = "mariage-virna:db";
+const DB_VERSION = 2; // à incrémenter quand le contenu d'exemple change
 const SESSION = "mariage-virna:admin";
 export const DEMO_ADMIN = { email: "virna@exemple.com", password: "virna2027" };
 
 const fresh = (): DB => structuredClone({
-  v: 1, config: seedConfig, moments: seedMoments, events: seedEvents, gifts: seedGifts, photos: seedPhotos,
+  v: DB_VERSION, config: seedConfig, moments: seedMoments, events: seedEvents, gifts: seedGifts, photos: seedPhotos,
   invitations: seedInvitations, history: [
     { id: "h1", invitationId: "inv-ndiaye", invitationName: "Famille Ndiaye", at: "2026-11-20T10:12:00Z", origin: "invité", before: "En attente", after: "Confirmé : La Dot ×4, Mariage officiel ×3, Le Repas ×4" },
     { id: "h2", invitationId: "inv-jp", invitationName: "Jean-Paul Mabiala", at: "2026-11-25T18:40:00Z", origin: "invité", before: "En attente", after: "Refusé" },
@@ -35,7 +36,7 @@ const fresh = (): DB => structuredClone({
 let db: DB = (() => {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as DB;
+    if (raw) { const d = JSON.parse(raw) as DB; if (d.v === DB_VERSION) return d; }
   } catch { /* stockage indisponible */ }
   return fresh();
 })();

@@ -88,7 +88,7 @@ Les règles ont été testées sur PostgreSQL 16 (jeton invalide, événement no
 | `univers.jpg` | Photo qui rétrécit en carte |
 | `couple.jpg` | Portrait « Notre histoire » |
 | `lieu.jpg` | Infos pratiques |
-| `g01.jpg` … `g12.jpg` | Galerie (les 8 premières = polaroïds animés) |
+| `g01.jpg` … `g05.jpg` | Galerie (ajoutez g06, g07… + une ligne dans `seed.ts`, ou via le Dashboard) |
 | `histoire-1.jpg` … `histoire-4.jpg` | Moments de l'histoire |
 | `evt-dot.jpg`, `evt-mariage.jpg`, `evt-repas.jpg` | Cartes du programme |
 | `dress-1.jpg` … `dress-3.jpg` | Inspirations dress code |

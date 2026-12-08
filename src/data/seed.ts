@@ -72,10 +72,18 @@ export const seedGifts: AdminGift[] = [
   g({ id: "g6", order: 6, name: "Dîner gastronomique", description: "Un dîner en amoureux après le mariage.", image: img("cadeau-6.jpg"), shopName: "Restaurant Les Almadies", shopAddress: "Pointe des Almadies", city: "Dakar", country: "Sénégal", mapsUrl: "https://maps.google.com/?q=Pointe+des+Almadies" }),
 ];
 
-export const seedPhotos: Photo[] = Array.from({ length: 12 }, (_, i) => ({
+// Galerie : ajoutez g06.jpg, g07.jpg… dans public/images et une ligne ici (ou passez par Dashboard → Contenu)
+const ALTS = [
+  "Les mariés enlacés, souriants",
+  "Le marié embrasse tendrement le front de la mariée",
+  "Les mariés assis main dans la main",
+  "La mariée en tenue traditionnelle bleue",
+  "Les mariés dans les bras l'un de l'autre",
+];
+export const seedPhotos: Photo[] = ALTS.map((alt, i) => ({
   id: `p${i + 1}`,
   src: img(`g${String(i + 1).padStart(2, "0")}.jpg`),
-  alt: `Photo des mariés ${i + 1}`,
+  alt,
   order: i + 1,
 }));
 

@@ -68,7 +68,7 @@ export default function InvitationPage() {
         ) : (
           <motion.div key="card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
             <header className="relative overflow-hidden px-4 pb-24 pt-8 text-center">
-              <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url(${cfg.heroImage})` }} />
+              <div className="absolute inset-0 bg-cover bg-[center_28%] opacity-30" style={{ backgroundImage: `url(${cfg.heroImage})` }} />
               <div className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/70 to-night" />
               <Sparkles count={50} />
               <div className="relative">

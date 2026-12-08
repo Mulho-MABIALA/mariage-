@@ -37,7 +37,7 @@ insert into gifts (id, name, description, image, shop_name, shop_address, city, 
 on conflict (id) do nothing;
 
 insert into photos (id, src, alt, sort)
-select 'p' || n, '/images/g' || lpad(n::text, 2, '0') || '.jpg', 'Photo des mariés ' || n, n from generate_series(1, 12) n
+select 'p' || n, '/images/g' || lpad(n::text, 2, '0') || '.jpg', 'Photo des mariés ' || n, n from generate_series(1, 5) n
 on conflict (id) do nothing;
 
 -- PREMIER ADMINISTRATEUR : créez d'abord le compte dans Supabase → Authentication → Users,
