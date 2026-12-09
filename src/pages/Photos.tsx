@@ -75,7 +75,7 @@ export default function PhotosPage() {
                     <img src={p.src} alt={p.alt} loading="lazy" className="w-full transition duration-700 group-hover:scale-105" />
                   </button>
                   <button onClick={() => one(i)} aria-label={`Télécharger : ${p.alt}`}
-                    className="absolute bottom-2 right-2 grid size-11 place-items-center rounded-full bg-white/90 text-night shadow-lg transition sm:opacity-0 sm:group-hover:opacity-100">
+                    className="absolute bottom-2 right-2 grid size-11 place-items-center rounded-full bg-white/90 text-night shadow-lg transition [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100">
                     <Download size={18} />
                   </button>
                 </motion.figure>

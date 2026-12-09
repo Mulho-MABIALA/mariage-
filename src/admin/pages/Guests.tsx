@@ -128,7 +128,7 @@ export default function Guests() {
 
               <h3 className="mb-2 mt-6 font-semibold">Envoyer l'invitation</h3>
               <input className="input min-h-11" placeholder="Texte personnalisé (facultatif)" value={custom} onChange={(e) => setCustom(e.target.value)} />
-              <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap rounded-xl bg-ivory p-3 text-xs">{msg}</pre>
+              <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap [overflow-wrap:anywhere] rounded-xl bg-ivory p-3 text-xs">{msg}</pre>
               <div className="mt-3 flex flex-wrap gap-2">
                 <a className={`btn-gold btn-sm ${!cur.phone ? "pointer-events-none opacity-40" : ""}`} href={waLink(cur.phone, msg)} target="_blank" rel="noopener" onClick={() => api.logSend(cur.id, "whatsapp", "Message WhatsApp ouvert")}><MessageCircle size={14} />WhatsApp</a>
                 <a className={`btn-ghost btn-sm ${!cur.email ? "pointer-events-none opacity-40" : ""}`} href={mailLink(cur.email, `Invitation au mariage de ${cfg.brideName} & ${cfg.groomName}`, msg)} onClick={() => api.logSend(cur.id, "email", "Brouillon e-mail ouvert")}><Mail size={14} />E-mail</a>

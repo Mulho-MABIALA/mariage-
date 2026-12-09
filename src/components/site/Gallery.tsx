@@ -41,11 +41,11 @@ export default function Gallery({ photos, background }: { photos: Photo[]; backg
         <div className="js-bg absolute -inset-10 bg-cover bg-center" style={{ backgroundImage: `url(${background})`, filter: "blur(22px) brightness(.5)" }} />
         <div className="js-gttl absolute left-[max(5vw,18px)] top-[14vh] z-20 text-ivory">
           <p className="script text-4xl text-gold2">Souvenirs</p>
-          <h2 className="cine text-[clamp(48px,8vw,116px)] drop-shadow-[0_4px_30px_rgba(0,0,0,.6)]">Nos plus<br />beaux<br />moments</h2>
+          <h2 className="cine text-[clamp(38px,min(8vw,12svh),116px)] drop-shadow-[0_4px_30px_rgba(0,0,0,.6)]">Nos plus<br />beaux<br />moments</h2>
           <button className="btn-light mt-6" onClick={() => scrollToId("toutes-photos")}>Toute la galerie</button>
         </div>
         {top.map((p, i) => (
-          <button key={p.id} onClick={() => setLb(i)} data-cursor className="js-pol absolute left-1/2 top-1/2 z-10 w-[clamp(120px,16vw,230px)] rounded-sm bg-white p-2 pb-7 shadow-[0_25px_60px_rgba(0,0,0,.5)] transition-[box-shadow] hover:z-30 hover:shadow-[0_30px_80px_rgba(0,0,0,.7)]" aria-label={`Agrandir : ${p.alt}`}>
+          <button key={p.id} onClick={() => setLb(i)} data-cursor className="js-pol absolute left-1/2 top-1/2 z-10 w-[clamp(96px,min(16vw,26svh),230px)] rounded-sm bg-white p-2 pb-7 shadow-[0_25px_60px_rgba(0,0,0,.5)] transition-[box-shadow] hover:z-30 hover:shadow-[0_30px_80px_rgba(0,0,0,.7)]" aria-label={`Agrandir : ${p.alt}`}>
             <img src={p.src} alt={p.alt} className="aspect-[4/5] w-full object-cover" loading="lazy" />
           </button>
         ))}

@@ -9,13 +9,14 @@ function EventCard({ e, i, onInvite }: { e: EventItem; i: number; onInvite: () =
   const guest = useStore((s) => s.guest);
   const showAddr = !e.addressGuestsOnly || guest?.events.some((x) => x.id === e.id);
   const tilt = (ev: React.PointerEvent<HTMLElement>) => {
+    if (ev.pointerType !== "mouse") return; // pas d'inclinaison au doigt
     const r = ev.currentTarget.getBoundingClientRect();
     gsap.to(ev.currentTarget, { rotateY: ((ev.clientX - r.left) / r.width - 0.5) * 8, rotateX: -((ev.clientY - r.top) / r.height - 0.5) * 8, duration: 0.5 });
   };
   return (
     <article onPointerMove={tilt} onPointerLeave={(ev) => gsap.to(ev.currentTarget, { rotateX: 0, rotateY: 0, duration: 0.6 })}
       className="group flex w-[min(440px,84vw)] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-ivory/10 bg-night2 [transform-style:preserve-3d]" style={{ perspective: 900 }}>
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden [@media(max-height:760px)]:aspect-[16/8]">
         <img src={e.image} alt={e.name} loading="lazy" className="h-full w-full object-cover transition duration-[1.2s] ease-silk group-hover:scale-110" />
         <div className="absolute inset-0 bg-gradient-to-t from-night2 via-transparent" />
         <span className="absolute left-4 top-4 rounded-full bg-ivory px-3 py-1 text-xs font-bold text-night">{fmtDate(e.date, { weekday: "short", day: "numeric", month: "short" })}</span>
@@ -48,7 +49,8 @@ export default function Program({ events, onInvite }: { events: EventItem[]; onI
     if (reducedMotion()) return;
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 900px)", () => {
+      // épinglé seulement si l'écran est assez large ET assez haut (sinon défilement natif au doigt)
+      mm.add("(min-width: 900px) and (min-height: 700px)", () => {
         const dist = () => Math.max(0, track.current!.scrollWidth - track.current!.clientWidth + 80);
         gsap.to(track.current, {
           x: () => -dist(), ease: "none",
@@ -69,7 +71,7 @@ export default function Program({ events, onInvite }: { events: EventItem[]; onI
         </div>
         <p className="max-w-[40ch] text-ivory/70">Trois moments, trois ambiances. Votre invitation indique ceux auxquels vous êtes convié(e).</p>
       </div>
-      <div ref={track} className="js-evt no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-[max(5vw,18px)] pb-4 min-[900px]:overflow-visible">
+      <div ref={track} className="js-evt no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-[max(5vw,18px)] pb-4 [@media(min-width:900px)_and_(min-height:700px)]:overflow-visible">
         {events.map((e, i) => <EventCard key={e.id} e={e} i={i} onInvite={onInvite} />)}
         <div className="hidden w-[min(380px,80vw)] shrink-0 flex-col justify-center gap-4 rounded-3xl border border-dashed border-ivory/20 p-8 min-[900px]:flex">
           <p className="script text-5xl text-gold2">On vous attend</p>

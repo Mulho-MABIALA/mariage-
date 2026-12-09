@@ -29,10 +29,10 @@ export default function Communications() {
       </div>
       <div className="grid gap-3 md:grid-cols-2">
         {list.map((i) => (
-          <div key={i.id} className="card p-4">
-            <div className="flex items-start justify-between gap-2"><div><b>{i.name}</b><p className="text-xs text-mute">{i.phone || "pas de téléphone"} · {i.email || "pas d'e-mail"}</p></div>
+          <div key={i.id} className="card min-w-0 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-2"><div className="min-w-0"><b>{i.name}</b><p className="text-xs text-mute">{i.phone || "pas de téléphone"} · {i.email || "pas d'e-mail"}</p></div>
               <span className="text-xs text-mute">{i.sends[0] ? `Dernier envoi : ${fmtDateTime(i.sends[0].at)}` : "Jamais envoyé"}</span></div>
-            <pre className="mt-3 max-h-28 overflow-auto whitespace-pre-wrap rounded-lg bg-ivory p-2 text-xs">{msg(i)}</pre>
+            <pre className="mt-3 max-h-28 overflow-auto whitespace-pre-wrap [overflow-wrap:anywhere] rounded-lg bg-ivory p-2 text-xs">{msg(i)}</pre>
             <div className="mt-3 flex flex-wrap gap-2">
               {i.phone && <a className="btn-gold btn-sm" target="_blank" rel="noopener" href={waLink(i.phone, msg(i))} onClick={() => api.logSend(i.id, "whatsapp", tab === "relance" ? "Relance" : "Invitation")}><MessageCircle size={14} />WhatsApp</a>}
               {i.email && <a className="btn-ghost btn-sm" href={mailLink(i.email, tab === "relance" ? "Petit rappel : votre réponse" : `Invitation au mariage de ${cfg.brideName} & ${cfg.groomName}`, msg(i))} onClick={() => api.logSend(i.id, "email", tab === "relance" ? "Relance" : "Invitation")}><Mail size={14} />E-mail</a>}

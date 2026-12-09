@@ -24,8 +24,8 @@ export default function Univers({ cfg }: { cfg: SiteConfig }) {
   return (
     <section ref={root} className="relative h-svh overflow-hidden bg-paper" aria-label="Notre univers">
       <div className="js-ttl absolute inset-x-0 top-[9vh] z-20 px-6 text-center">
-        <p className="cine text-[clamp(40px,5.6vw,88px)] text-night">L'univers<br />de {cfg.brideName}</p>
-        <p className="mx-auto mt-4 max-w-[52ch] text-mute">Élégance, famille et joie : un mariage pensé comme un film dont vous êtes les invités d'honneur.</p>
+        <p className="cine text-[clamp(32px,min(5.6vw,9svh),88px)] text-night">L'univers<br />de {cfg.brideName}</p>
+        <p className="mx-auto mt-4 max-w-[52ch] text-mute [@media(max-height:620px)]:hidden">Élégance, famille et joie : un mariage pensé comme un film dont vous êtes les invités d'honneur.</p>
       </div>
       <div className="js-img absolute inset-0 z-10 overflow-hidden">
         <div className="js-inner absolute inset-0 bg-cover bg-[center_35%]" style={{ backgroundImage: `url(${cfg.universImage})` }} role="img" aria-label="Les mariés main dans la main" />

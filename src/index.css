@@ -31,7 +31,7 @@
 
 @utility cine { font-family: var(--font-serif); font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.95; }
 @utility script { font-family: var(--font-script); font-weight: 400; }
-@utility wrap { margin-inline: auto; width: 100%; max-width: 1240px; padding-inline: max(5vw, 18px); }
+@utility wrap { margin-inline: auto; width: 100%; max-width: 1240px; padding-inline: max(5vw, 18px); @media (min-width: 1600px) { max-width: 1400px; } }
 @utility band { padding-block: clamp(72px, 10vw, 150px); }
 @utility h-title { @apply cine; font-size: clamp(44px, 7vw, 96px); }
 @utility lead { @apply text-[17px] leading-relaxed text-mute max-w-[62ch]; }

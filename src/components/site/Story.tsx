@@ -19,7 +19,7 @@ export default function Story({ cfg, moments }: { cfg: SiteConfig; moments: Mome
   return (
     <section ref={root} id="histoire" className="band">
       <div className="wrap grid items-start gap-12 md:grid-cols-[5fr_6fr] md:gap-20">
-        <div className="js-portrait relative aspect-[4/3] overflow-hidden rounded-3xl md:sticky md:top-24 md:aspect-[4/5]">
+        <div className="js-portrait relative aspect-[4/3] overflow-hidden rounded-3xl md:sticky md:top-24 md:aspect-[4/5] md:max-h-[calc(100svh-7rem)]">
           <img src={cfg.coupleImage} alt="Portrait des mariés" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/70 to-transparent p-6 text-ivory">
             <p className="script text-5xl">{cfg.brideName} &amp; {cfg.groomName}</p>

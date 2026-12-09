@@ -13,12 +13,12 @@ export default function Envelope({ to, initials, onOpened }: { to: string; initi
   };
   const paper = "linear-gradient(135deg,#efe4d1,#e2d3b8)";
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-10 px-4 py-16">
+    <div className="flex min-h-svh flex-col items-center justify-center gap-10 px-4 py-16 [@media(max-height:560px)]:gap-5 [@media(max-height:560px)]:py-6">
       <motion.p className="text-center text-xs uppercase tracking-[0.4em] text-ivory/60" initial={{ opacity: 0 }} animate={{ opacity: open ? 0 : 1 }}>Une invitation pour</motion.p>
       <motion.h1 className="-mt-6 text-center font-serif text-4xl italic text-ivory sm:text-5xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: open ? 0 : 1, y: 0 }} transition={{ delay: 0.2 }}>{to}</motion.h1>
 
       <motion.button onClick={go} aria-label="Ouvrir l'enveloppe" data-cursor
-        className="relative aspect-[3/2] w-[min(520px,90vw)] [perspective:1400px]"
+        className="relative aspect-[3/2] w-[min(520px,90vw,90svh)] [perspective:1400px]"
         initial={{ y: 60, opacity: 0, rotate: -4 }} animate={{ y: open ? 120 : 0, opacity: 1, rotate: 0 }} transition={{ type: "spring", damping: 18, stiffness: 90, delay: open ? 0.6 : 0.3 }}
         whileHover={!open ? { y: -8, rotate: 1 } : undefined}>
         {/* dos */}

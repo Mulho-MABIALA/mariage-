@@ -67,21 +67,21 @@ export default function Intro({ cfg, ready, onInvite }: { cfg: SiteConfig; ready
       <Sparkles count={70} />
 
       <div className="absolute inset-0 grid place-items-center px-6 text-center">
-        <h1 className="js-l1 cine text-[clamp(52px,11vw,170px)] drop-shadow-2xl" style={{ opacity: rm ? 0 : 1 }}>Deux histoires.</h1>
+        <h1 className="js-l1 cine text-[clamp(40px,min(11vw,18svh),170px)] drop-shadow-2xl" style={{ opacity: rm ? 0 : 1 }}>Deux histoires.</h1>
       </div>
       <div className="absolute inset-0 grid place-items-center px-6 text-center" aria-hidden>
-        <p className="js-l2 cine text-[clamp(52px,11vw,170px)] drop-shadow-2xl" style={{ opacity: rm ? 0 : 1 }}>Une seule<br />promesse.</p>
+        <p className="js-l2 cine text-[clamp(40px,min(11vw,18svh),170px)] drop-shadow-2xl" style={{ opacity: rm ? 0 : 1 }}>Une seule<br />promesse.</p>
       </div>
       <div className="js-names-wrap invisible absolute inset-0 grid place-items-center px-6 text-center" style={rm ? { visibility: "visible" } : undefined}>
         <div>
-          <svg className="js-ring mx-auto mb-2 size-14 text-gold2" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <svg className="js-ring mx-auto mb-2 size-14 text-gold2 [@media(max-height:520px)]:size-8" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <circle cx="24" cy="38" r="15" /><circle cx="40" cy="38" r="15" /><path d="M32 8l4 6h-8z" fill="currentColor" />
           </svg>
-          <p className="js-names script text-[clamp(56px,11vw,170px)] leading-[1.1]" style={{ perspective: 600 }}>{cfg.brideName} &amp; {cfg.groomName}</p>
+          <p className="js-names script text-[clamp(44px,min(11vw,17svh),170px)] leading-[1.1]" style={{ perspective: 600 }}>{cfg.brideName} &amp; {cfg.groomName}</p>
           <div className="js-after">
             <p className="mt-3 text-[13px] font-semibold uppercase tracking-[0.35em] text-gold2">{fmtDate(cfg.weddingDate, { day: "numeric", month: "long", year: "numeric" })} · {cfg.city}</p>
-            <p className="mx-auto mt-5 max-w-[46ch] text-[17px] text-ivory/85">{cfg.welcome}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <p className="mx-auto mt-5 max-w-[46ch] text-[17px] text-ivory/85 [@media(max-height:560px)]:hidden">{cfg.welcome}</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3 [@media(max-height:560px)]:mt-4">
               <button className="btn-light" onClick={() => scrollToId("programme")}>Le programme</button>
               <button className="btn-ghost" onClick={onInvite}>Ouvrir mon invitation</button>
             </div>
